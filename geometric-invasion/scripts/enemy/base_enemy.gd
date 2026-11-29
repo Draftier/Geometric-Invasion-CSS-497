@@ -55,6 +55,7 @@ var temp_speed : float
 var points_copy : Array[Vector2]
 
 var id : int
+var null_movement_detected : bool = false
 
 func _ready() -> void:
 	#id = Global.current_enemy_id
@@ -189,7 +190,12 @@ func execute_movement_events() -> void:
 		cur_event = i
 		
 		# Check if the current movement event is null
-		assert(i != null, "Current movement event is null")
+		#assert(i != null, "Current movement event is null")
+		if i == null:
+			null_movement_detected = true
+			continue
+			
+		
 		# Wait for current movement to finish then do next movement		
 		await movement_finished
 		print("Ending position: ", self.global_position)

@@ -46,6 +46,8 @@ var guns : Array[ShootPoint]
 var id : int
 var display_id : int
 
+var is_focus_mode : bool = false
+
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(str(name).to_int())
@@ -92,6 +94,10 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_pressed("slow"):
 		velocity = direction * player_class.speed / 2
+		is_focus_mode = true
+	
+	if Input.is_action_just_released("slow"):
+		is_focus_mode = false
 	
 	if Input.is_action_just_pressed("ability"):
 		print("Trying to activate ability")

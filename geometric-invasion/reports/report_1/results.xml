@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites id="2026-11-15" name="report_1" tests="7" failures="0" skipped="0" flaky="0" time="0.000">
-	<testsuite id="0" name="client_to_server_rpc_tests" package="tests" timestamp="2026-11-16T03:43:57" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="14.364">
-		<testcase name="test_invalid_shoot_request" classname="client_to_server_rpc_tests" time="2.930">
+<testsuites id="2026-11-29" name="report_1" tests="3" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="player_test" package="tests" timestamp="2026-11-29T09:22:41" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.316">
+		<testcase name="test_focus_mode" classname="player_test" time="0.162">
 		</testcase>
-		<testcase name="test_invalid_ability_activation_request" classname="client_to_server_rpc_tests" time="6.002">
+		<testcase name="test_player_shooting" classname="player_test" time="0.071">
 		</testcase>
-		<testcase name="test_invalid_damage_on_player_request" classname="client_to_server_rpc_tests" time="0.003">
-		</testcase>
-		<testcase name="test_invalid_victory_request" classname="client_to_server_rpc_tests" time="0.003">
-		</testcase>
-		<testcase name="test_invalid_ability_pickup_request" classname="client_to_server_rpc_tests" time="2.992">
-		</testcase>
-		<testcase name="test_invalid_enemy_death_request" classname="client_to_server_rpc_tests" time="0.003">
-		</testcase>
-		<testcase name="test_invalid_player_death_request" classname="client_to_server_rpc_tests" time="0.003">
+		<testcase name="test_player_ability_bind" classname="player_test" time="0.073">
 		</testcase>
 	</testsuite>
 </testsuites>

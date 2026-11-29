@@ -55,14 +55,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_neighbor_top = NodePath("../QuitButton")
-focus_neighbor_bottom = NodePath("../Multiplayer (Not implemented)")
+focus_neighbor_bottom = NodePath("../Multiplayer")
 theme = ExtResource("4_tfcbk")
 text = "Singleplayer"
 script = ExtResource("5_bm8t2")
 metadata/_custom_type_script = "uid://c6mayvsci6gvc"
 metadata/_edit_use_anchors_ = true
 
-[node name="Multiplayer (Not implemented)" type="Button" parent="MarginContainer/RootMenu/ButtonsVbox" unique_id=1521239625]
+[node name="Multiplayer" type="Button" parent="MarginContainer/RootMenu/ButtonsVbox" unique_id=1521239625]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -79,7 +79,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-focus_neighbor_top = NodePath("../Multiplayer (Not implemented)")
+focus_neighbor_top = NodePath("../Multiplayer")
 focus_neighbor_bottom = NodePath("../ControlsButton")
 theme = ExtResource("4_tfcbk")
 text = "Tutorial"
@@ -127,7 +127,7 @@ track = ExtResource("6_ngj32")
 metadata/_custom_type_script = "uid://84ox43jyptjb"
 
 [connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/Singleplayer" to="." method="_on_singleplayer_pressed"]
-[connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/Multiplayer (Not implemented)" to="." method="_on_multiplayer_not_implemented_pressed"]
+[connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/Multiplayer" to="." method="_on_multiplayer_not_implemented_pressed"]
 [connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/TutorialButton" to="." method="_on_tutorial_button_pressed"]
 [connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="MarginContainer/RootMenu/ButtonsVbox/SettingsButton" to="." method="_on_settings_button_pressed"]

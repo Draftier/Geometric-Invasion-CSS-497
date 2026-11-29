@@ -51,18 +51,13 @@ distance = 0.9
 speed_curve = SubResource("Curve_1kice")
 metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
 
-[sub_resource type="Curve" id="Curve_37s47"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6044775), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [sub_resource type="Resource" id="Resource_5newe"]
 script = ExtResource("10_k8ld0")
-direction = 2
-distance = 1.0
-speed_curve = SubResource("Curve_37s47")
+direction = 1
+distance = 0.1
 metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
 
-[sub_resource type="Resource" id="Resource_ssvqc"]
+[sub_resource type="Resource" id="Resource_6vd05"]
 script = ExtResource("11_mbb35")
 movement_array = Array[ExtResource("9_mmfjm")]([SubResource("Resource_264po"), SubResource("Resource_5newe")])
 leave_screen = true
@@ -71,7 +66,7 @@ metadata/_custom_type_script = "uid://thlx0gtur2d4"
 [sub_resource type="Resource" id="Resource_rysoc"]
 script = ExtResource("5_d5akn")
 enemy = ExtResource("6_wbtxt")
-enemy_movement_pattern = SubResource("Resource_ssvqc")
+enemy_movement_pattern = SubResource("Resource_6vd05")
 enemy_attack_pattern = Array[ExtResource("7_x2fux")]([ExtResource("8_s7g0b")])
 number_of_enemies = 4
 metadata/_custom_type_script = "uid://c4twyssjo6an2"
