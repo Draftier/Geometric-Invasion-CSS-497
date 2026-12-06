@@ -126,6 +126,7 @@ func stop_cur_player() -> void:
 
 #region // SFX playing functions
 func play_spatial_sound(audio : AudioStream, position : Vector2) -> void:
+	# Try pooling the sfx spatial player
 	var spatial_player : AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	add_child(spatial_player)
 	

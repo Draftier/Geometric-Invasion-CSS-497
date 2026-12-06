@@ -1,0 +1,481 @@
+[gd_scene format=3 uid="uid://bl47kbb3110lv"]
+
+[ext_resource type="Script" uid="uid://dkna4bvtvxq32" path="res://scripts/menus/multiplayer_test.gd" id="1_7p22y"]
+[ext_resource type="Script" uid="uid://b2nxf0ct0x4gn" path="res://scripts/level_manager/level_manager.gd" id="2_d3shp"]
+[ext_resource type="Script" uid="uid://bewu02jnvwcgy" path="res://scripts/event/spawn_event_data.gd" id="3_4nggm"]
+[ext_resource type="Script" uid="uid://c4twyssjo6an2" path="res://scripts/event/spawn.gd" id="4_bkfee"]
+[ext_resource type="PackedScene" uid="uid://cp837cm6qinkj" path="res://scenes/Enemy/enemy.tscn" id="5_dev3b"]
+[ext_resource type="Script" uid="uid://baq3m8rspbgqo" path="res://scripts/enemy/enemy_attack_data.gd" id="6_sc0c4"]
+[ext_resource type="Resource" uid="uid://c8t31fey3u14u" path="res://test_movement.tres" id="7_p12jc"]
+[ext_resource type="PackedScene" uid="uid://dea3ckmfpjcym" path="res://scenes/Ability/ability_pickup.tscn" id="8_krvqg"]
+[ext_resource type="Script" uid="uid://pqste00swnss" path="res://scripts/enemy/base_enemy.gd" id="8_tpptd"]
+[ext_resource type="PackedScene" uid="uid://dwtrxu3symb3h" path="res://scenes/Enemy/boss_1.tscn" id="9_j8ady"]
+[ext_resource type="Script" uid="uid://bi7tvg5jn0udf" path="res://scenes/Enemy/enemy_stat.gd" id="9_pxuyv"]
+[ext_resource type="Script" uid="uid://dmjfjfilssxt6" path="res://scripts/enemy/movement_base.gd" id="10_mjsj3"]
+[ext_resource type="Script" uid="uid://c8u5b5y0i25wp" path="res://scripts/enemy/directional_movement.gd" id="11_tpptd"]
+[ext_resource type="Script" uid="uid://beg1vql3x734k" path="res://scripts/enemy/point.gd" id="12_gmjy7"]
+[ext_resource type="Script" uid="uid://thlx0gtur2d4" path="res://scripts/enemy/enemy_movement_data.gd" id="12_pxuyv"]
+[ext_resource type="FontFile" uid="uid://dihhulpjs1064" path="res://assets/fonts/PixelOperator8.ttf" id="13_gmjy7"]
+[ext_resource type="Script" uid="uid://bho4wgornhjo7" path="res://scripts/enemy/curve_movement.gd" id="13_kmx1l"]
+[ext_resource type="Script" uid="uid://cpbp4ohcaqwle" path="res://scripts/spawn_point.gd" id="14_kmx1l"]
+[ext_resource type="Script" uid="uid://dt1c0f6c5i51q" path="res://scripts/level_manager/multiplayer_spawner.gd" id="15_2vnvy"]
+[ext_resource type="PackedScene" uid="uid://lha1c308vq6j" path="res://scenes/Enemy/emitter.tscn" id="16_2vnvy"]
+[ext_resource type="PackedScene" uid="uid://d043xpjj4wac0" path="res://scenes/UI/pause_menu.tscn" id="16_xsj6t"]
+[ext_resource type="PackedScene" uid="uid://de3e204er2eag" path="res://result_menu.tscn" id="17_n2hdo"]
+[ext_resource type="Shader" uid="uid://cqv7cjdn8x0b5" path="res://shaders/flash.tres" id="17_xsj6t"]
+[ext_resource type="PackedScene" uid="uid://cnr36qxaqynbc" path="res://scenes/star_background.tscn" id="18_eu1vf"]
+[ext_resource type="Texture2D" uid="uid://dtb2vka5e01d3" path="res://assets/sprites/enemy.png" id="18_n2hdo"]
+[ext_resource type="PackedScene" uid="uid://cw7p0ekjax6t7" path="res://scenes/UI/player_user_interface.tscn" id="19_bu264"]
+[ext_resource type="Script" uid="uid://12171bvbqp8w" path="res://scripts/hurt_and_hit_box/hurtbox.gd" id="19_eu1vf"]
+[ext_resource type="Script" uid="uid://dhan5ja6q4fjx" path="res://scripts/hurt_and_hit_box/hitbox.gd" id="20_bu264"]
+[ext_resource type="Script" uid="uid://84ox43jyptjb" path="res://scenes/Audio/music_auto_trigger.gd" id="20_omj31"]
+[ext_resource type="AudioStream" uid="uid://cpwdxqxulkiqy" path="res://assets/audio/music/level_music/Fields of Ice.ogg" id="21_hhk3y"]
+[ext_resource type="Texture2D" uid="uid://rjf6qb8ty32e" path="res://assets/sprites/eplosion_1.png" id="21_omj31"]
+
+[sub_resource type="Resource" id="Resource_3by24"]
+script = ExtResource("4_bkfee")
+enemy = ExtResource("5_dev3b")
+enemy_movement_pattern = ExtResource("7_p12jc")
+number_of_enemies = 1
+metadata/_custom_type_script = "uid://c4twyssjo6an2"
+
+[sub_resource type="Resource" id="Resource_sgl6f"]
+script = ExtResource("3_4nggm")
+spawns = Array[ExtResource("4_bkfee")]([SubResource("Resource_3by24")])
+metadata/_custom_type_script = "uid://bewu02jnvwcgy"
+
+[sub_resource type="Resource" id="Resource_fxkbx"]
+script = ExtResource("9_pxuyv")
+metadata/_custom_type_script = "uid://bi7tvg5jn0udf"
+
+[sub_resource type="Resource" id="Resource_ixhtt"]
+script = ExtResource("11_tpptd")
+direction = 1
+distance = 0.3
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_ebm38"]
+script = ExtResource("11_tpptd")
+direction = 2
+distance = 0.05
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_q0kbr"]
+script = ExtResource("11_tpptd")
+direction = 3
+distance = 0.05
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_fx0l5"]
+script = ExtResource("12_gmjy7")
+x_percent = 0.05
+y_percent = 0.1
+metadata/_custom_type_script = "uid://beg1vql3x734k"
+
+[sub_resource type="Resource" id="Resource_pg6jp"]
+script = ExtResource("12_gmjy7")
+x_percent = 0.05
+metadata/_custom_type_script = "uid://beg1vql3x734k"
+
+[sub_resource type="Curve" id="Curve_fxkbx"]
+_data = [Vector2(0.15340908, 0.17977536), 0.0, 0.0, 0, 0, Vector2(0.5113637, 0.55056185), 0.0, 0.0, 0, 0, Vector2(1, 0.11235964), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_3e887"]
+script = ExtResource("13_kmx1l")
+point_array = Array[ExtResource("12_gmjy7")]([SubResource("Resource_fx0l5"), SubResource("Resource_pg6jp")])
+speed_curve = SubResource("Curve_fxkbx")
+metadata/_custom_type_script = "uid://bho4wgornhjo7"
+
+[sub_resource type="Resource" id="Resource_lkp36"]
+script = ExtResource("11_tpptd")
+distance = 0.3
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_eacat"]
+script = ExtResource("12_pxuyv")
+movement_array = Array[ExtResource("10_mjsj3")]([SubResource("Resource_ixhtt"), SubResource("Resource_ebm38"), SubResource("Resource_q0kbr"), SubResource("Resource_3e887"), SubResource("Resource_lkp36")])
+leave_screen = true
+metadata/_custom_type_script = "uid://thlx0gtur2d4"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iywne"]
+resource_local_to_scene = true
+shader = ExtResource("17_xsj6t")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tegq"]
+size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4kp2"]
+atlas = ExtResource("21_omj31")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k06wl"]
+atlas = ExtResource("21_omj31")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqx87"]
+atlas = ExtResource("21_omj31")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6s03"]
+atlas = ExtResource("21_omj31")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipswl"]
+atlas = ExtResource("21_omj31")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fxkbx"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4kp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k06wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqx87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6s03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipswl")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 15.0
+}]
+
+[sub_resource type="Animation" id="Animation_f5wgj"]
+resource_name = "explosion"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_47vae"]
+_data = {
+&"explosion": SubResource("Animation_f5wgj")
+}
+
+[sub_resource type="Curve2D" id="Curve2D_h0di7"]
+
+[sub_resource type="PackedScene" id="PackedScene_hhk3y"]
+_bundled = {
+"conn_count": 2,
+"conns": PackedInt32Array(1073741835, 1073741834, 51, 50, 2, 0, 0, 1073741837, 1073741836, 53, 52, 2, 0, 0),
+"editable_instances": [NodePath("emitter")],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Enemy", "Node2D", "enemy", "position", "script", "enemy_stats", "movement_events", "speed", "health", "power_up_charge", "emitter", "Sprite2D", "Sprite2D", "material", "texture", "Hurtbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitorable", "script", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "Hitbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitoring", "script", "damage", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "VisibleOnScreenNotifier2D", "VisibleOnScreenNotifier2D", "AnimatedSprite2D", "AnimatedSprite2D", "sprite_frames", "autoplay", "AnimationPlayer", "AnimationPlayer", "libraries/", "Path2D", "Path2D", "curve", "_on_child_entered_tree", "child_entered_tree", "_on_visible_on_screen_notifier_2d_screen_exited", "screen_exited"),
+"node_count": 11,
+"node_ids": PackedInt32Array(682992089, 1019809325, 1252295741, 725762865, 1199752919, 1414706671, 667564901, 247689940, 1465384279, 857330204, 1460539815),
+"node_paths": [NodePath("."), NodePath("."), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hurtbox"), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hitbox"), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("VisibleOnScreenNotifier2D")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 7, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 5, 9, 6, 1, 2, 1073741824, 0, 2147483647, 10, 7, 0, 0, 1073741825, 0, 12, 11, -1, 2, 13, 8, 14, 9, 0, 1073741826, 0, 16, 15, -1, 6, 17, 10, 18, 11, 19, 12, 20, 13, 21, 14, 22, 15, 0, 1073741827, 0, 24, 23, -1, 1, 25, 16, 0, 1073741828, 0, 27, 26, -1, 7, 28, 17, 29, 18, 30, 19, 31, 20, 32, 21, 33, 22, 34, 23, 0, 1073741829, 0, 36, 35, -1, 1, 37, 24, 0, 1073741830, 0, 39, 38, -1, 0, 0, 1073741831, 0, 41, 40, -1, 2, 42, 25, 43, 26, 0, 1073741832, 0, 45, 44, -1, 1, 46, 27, 0, 1073741833, 0, 48, 47, -1, 1, 49, 28, 0),
+"variants": [Vector2(507, 227), ExtResource("8_tpptd"), SubResource("Resource_fxkbx"), SubResource("Resource_eacat"), 100, 150, ExtResource("8_krvqg"), ExtResource("16_2vnvy"), SubResource("ShaderMaterial_iywne"), ExtResource("18_n2hdo"), true, 8, 129, false, ExtResource("19_eu1vf"), "uid://12171bvbqp8w", SubResource("RectangleShape2D_8tegq"), true, 4, 0, false, ExtResource("20_bu264"), 1, "uid://dhan5ja6q4fjx", SubResource("RectangleShape2D_8tegq"), SubResource("SpriteFrames_fxkbx"), "default", SubResource("AnimationLibrary_47vae"), SubResource("Curve2D_h0di7")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_46u83"]
+script = ExtResource("11_tpptd")
+direction = 1
+distance = 0.1
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_ia8o5"]
+script = ExtResource("12_pxuyv")
+movement_array = Array[ExtResource("10_mjsj3")]([SubResource("Resource_46u83")])
+metadata/_custom_type_script = "uid://thlx0gtur2d4"
+
+[sub_resource type="Resource" id="Resource_y1luw"]
+script = ExtResource("4_bkfee")
+enemy = SubResource("PackedScene_hhk3y")
+enemy_movement_pattern = SubResource("Resource_ia8o5")
+number_of_enemies = 1
+metadata/_custom_type_script = "uid://c4twyssjo6an2"
+
+[sub_resource type="Resource" id="Resource_07fg4"]
+script = ExtResource("3_4nggm")
+time_to_occur = 1.0
+spawns = Array[ExtResource("4_bkfee")]([SubResource("Resource_y1luw")])
+metadata/_custom_type_script = "uid://bewu02jnvwcgy"
+
+[sub_resource type="PackedScene" id="PackedScene_oyk4c"]
+_bundled = {
+"conn_count": 2,
+"conns": PackedInt32Array(1073741835, 1073741834, 51, 50, 2, 0, 0, 1073741837, 1073741836, 53, 52, 2, 0, 0),
+"editable_instances": [NodePath("emitter")],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Enemy", "Node2D", "enemy", "position", "script", "enemy_stats", "movement_events", "speed", "health", "power_up_charge", "emitter", "Sprite2D", "Sprite2D", "material", "texture", "Hurtbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitorable", "script", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "Hitbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitoring", "script", "damage", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "VisibleOnScreenNotifier2D", "VisibleOnScreenNotifier2D", "AnimatedSprite2D", "AnimatedSprite2D", "sprite_frames", "autoplay", "AnimationPlayer", "AnimationPlayer", "libraries/", "Path2D", "Path2D", "curve", "_on_child_entered_tree", "child_entered_tree", "_on_visible_on_screen_notifier_2d_screen_exited", "screen_exited"),
+"node_count": 11,
+"node_ids": PackedInt32Array(682992089, 1019809325, 1252295741, 725762865, 1199752919, 1414706671, 667564901, 247689940, 1465384279, 857330204, 1460539815),
+"node_paths": [NodePath("."), NodePath("."), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hurtbox"), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hitbox"), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("VisibleOnScreenNotifier2D")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 7, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 5, 9, 6, 1, 2, 1073741824, 0, 2147483647, 10, 7, 0, 0, 1073741825, 0, 12, 11, -1, 2, 13, 8, 14, 9, 0, 1073741826, 0, 16, 15, -1, 6, 17, 10, 18, 11, 19, 12, 20, 13, 21, 14, 22, 15, 0, 1073741827, 0, 24, 23, -1, 1, 25, 16, 0, 1073741828, 0, 27, 26, -1, 7, 28, 17, 29, 18, 30, 19, 31, 20, 32, 21, 33, 22, 34, 23, 0, 1073741829, 0, 36, 35, -1, 1, 37, 24, 0, 1073741830, 0, 39, 38, -1, 0, 0, 1073741831, 0, 41, 40, -1, 2, 42, 25, 43, 26, 0, 1073741832, 0, 45, 44, -1, 1, 46, 27, 0, 1073741833, 0, 48, 47, -1, 1, 49, 28, 0),
+"variants": [Vector2(507, 227), ExtResource("8_tpptd"), SubResource("Resource_fxkbx"), SubResource("Resource_eacat"), 100, 150, ExtResource("8_krvqg"), ExtResource("16_2vnvy"), SubResource("ShaderMaterial_iywne"), ExtResource("18_n2hdo"), true, 8, 129, false, ExtResource("19_eu1vf"), "uid://12171bvbqp8w", SubResource("RectangleShape2D_8tegq"), true, 4, 0, false, ExtResource("20_bu264"), 1, "uid://dhan5ja6q4fjx", SubResource("RectangleShape2D_8tegq"), SubResource("SpriteFrames_fxkbx"), "default", SubResource("AnimationLibrary_47vae"), SubResource("Curve2D_h0di7")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_hf21l"]
+script = ExtResource("11_tpptd")
+direction = 1
+distance = 0.1
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_4mqjx"]
+script = ExtResource("12_pxuyv")
+movement_array = Array[ExtResource("10_mjsj3")]([SubResource("Resource_hf21l")])
+metadata/_custom_type_script = "uid://thlx0gtur2d4"
+
+[sub_resource type="Resource" id="Resource_p7ec7"]
+script = ExtResource("4_bkfee")
+enemy = SubResource("PackedScene_oyk4c")
+enemy_movement_pattern = SubResource("Resource_4mqjx")
+number_of_enemies = 1
+metadata/_custom_type_script = "uid://c4twyssjo6an2"
+
+[sub_resource type="Resource" id="Resource_gpi4r"]
+script = ExtResource("3_4nggm")
+time_between_spawns = 2.0
+spawns = Array[ExtResource("4_bkfee")]([SubResource("Resource_p7ec7")])
+metadata/_custom_type_script = "uid://bewu02jnvwcgy"
+
+[sub_resource type="PackedScene" id="PackedScene_5qrga"]
+_bundled = {
+"conn_count": 2,
+"conns": PackedInt32Array(1073741835, 1073741834, 51, 50, 2, 0, 0, 1073741837, 1073741836, 53, 52, 2, 0, 0),
+"editable_instances": [NodePath("emitter")],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Enemy", "Node2D", "enemy", "position", "script", "enemy_stats", "movement_events", "speed", "health", "power_up_charge", "emitter", "Sprite2D", "Sprite2D", "material", "texture", "Hurtbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitorable", "script", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "Hitbox", "Area2D", "unique_name_in_owner", "collision_layer", "collision_mask", "monitoring", "script", "damage", "metadata/_custom_type_script", "CollisionShape2D", "CollisionShape2D", "shape", "VisibleOnScreenNotifier2D", "VisibleOnScreenNotifier2D", "AnimatedSprite2D", "AnimatedSprite2D", "sprite_frames", "autoplay", "AnimationPlayer", "AnimationPlayer", "libraries/", "Path2D", "Path2D", "curve", "_on_child_entered_tree", "child_entered_tree", "_on_visible_on_screen_notifier_2d_screen_exited", "screen_exited"),
+"node_count": 11,
+"node_ids": PackedInt32Array(682992089, 1019809325, 1252295741, 725762865, 1199752919, 1414706671, 667564901, 247689940, 1465384279, 857330204, 1460539815),
+"node_paths": [NodePath("."), NodePath("."), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hurtbox"), NodePath("./Sprite2D"), NodePath("./Sprite2D/Hitbox"), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("VisibleOnScreenNotifier2D")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 7, 3, 0, 4, 1, 5, 2, 6, 3, 7, 4, 8, 5, 9, 6, 1, 2, 1073741824, 0, 2147483647, 10, 7, 0, 0, 1073741825, 0, 12, 11, -1, 2, 13, 8, 14, 9, 0, 1073741826, 0, 16, 15, -1, 6, 17, 10, 18, 11, 19, 12, 20, 13, 21, 14, 22, 15, 0, 1073741827, 0, 24, 23, -1, 1, 25, 16, 0, 1073741828, 0, 27, 26, -1, 7, 28, 17, 29, 18, 30, 19, 31, 20, 32, 21, 33, 22, 34, 23, 0, 1073741829, 0, 36, 35, -1, 1, 37, 24, 0, 1073741830, 0, 39, 38, -1, 0, 0, 1073741831, 0, 41, 40, -1, 2, 42, 25, 43, 26, 0, 1073741832, 0, 45, 44, -1, 1, 46, 27, 0, 1073741833, 0, 48, 47, -1, 1, 49, 28, 0),
+"variants": [Vector2(507, 227), ExtResource("8_tpptd"), SubResource("Resource_fxkbx"), SubResource("Resource_eacat"), 100, 150, ExtResource("8_krvqg"), ExtResource("16_2vnvy"), SubResource("ShaderMaterial_iywne"), ExtResource("18_n2hdo"), true, 8, 129, false, ExtResource("19_eu1vf"), "uid://12171bvbqp8w", SubResource("RectangleShape2D_8tegq"), true, 4, 0, false, ExtResource("20_bu264"), 1, "uid://dhan5ja6q4fjx", SubResource("RectangleShape2D_8tegq"), SubResource("SpriteFrames_fxkbx"), "default", SubResource("AnimationLibrary_47vae"), SubResource("Curve2D_h0di7")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_4tb1c"]
+script = ExtResource("11_tpptd")
+direction = 1
+distance = 0.1
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_tbh8d"]
+script = ExtResource("12_pxuyv")
+movement_array = Array[ExtResource("10_mjsj3")]([SubResource("Resource_4tb1c")])
+metadata/_custom_type_script = "uid://thlx0gtur2d4"
+
+[sub_resource type="Resource" id="Resource_3xu3s"]
+script = ExtResource("4_bkfee")
+enemy = SubResource("PackedScene_5qrga")
+enemy_movement_pattern = SubResource("Resource_tbh8d")
+number_of_enemies = 1
+metadata/_custom_type_script = "uid://c4twyssjo6an2"
+
+[sub_resource type="Resource" id="Resource_7dhy5"]
+script = ExtResource("3_4nggm")
+time_to_occur = 3.0
+spawns = Array[ExtResource("4_bkfee")]([SubResource("Resource_3xu3s")])
+metadata/_custom_type_script = "uid://bewu02jnvwcgy"
+
+[sub_resource type="Resource" id="Resource_0u7d8"]
+script = ExtResource("6_sc0c4")
+num_spawn_points = 15
+angular_spread = 6.283
+bullet_speed = 400.0
+max_times_to_fire = 5
+fire_rate = 1.0
+max_times_to_rotate = 3
+metadata/_custom_type_script = "uid://baq3m8rspbgqo"
+
+[sub_resource type="Resource" id="Resource_8dt1a"]
+script = ExtResource("6_sc0c4")
+change_in_angle = 3.798
+num_spawn_points = 15
+angular_spread = 2.5
+bullet_speed = 200.0
+max_times_to_fire = 20
+fire_rate = 0.1
+is_rotate = true
+max_times_to_rotate = 1000
+metadata/_custom_type_script = "uid://baq3m8rspbgqo"
+
+[sub_resource type="Resource" id="Resource_se7ul"]
+script = ExtResource("11_tpptd")
+direction = 1
+distance = 0.1
+metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
+
+[sub_resource type="Resource" id="Resource_tmpkg"]
+script = ExtResource("12_pxuyv")
+movement_array = Array[ExtResource("10_mjsj3")]([SubResource("Resource_se7ul")])
+metadata/_custom_type_script = "uid://thlx0gtur2d4"
+
+[sub_resource type="Resource" id="Resource_yvbbh"]
+script = ExtResource("4_bkfee")
+enemy = ExtResource("9_j8ady")
+enemy_movement_pattern = SubResource("Resource_tmpkg")
+enemy_attack_pattern = Array[ExtResource("6_sc0c4")]([SubResource("Resource_0u7d8"), SubResource("Resource_8dt1a")])
+number_of_enemies = 1
+metadata/_custom_type_script = "uid://c4twyssjo6an2"
+
+[sub_resource type="Resource" id="Resource_knj3b"]
+script = ExtResource("3_4nggm")
+time_to_occur = 40.0
+spawns = Array[ExtResource("4_bkfee")]([SubResource("Resource_yvbbh")])
+metadata/_custom_type_script = "uid://bewu02jnvwcgy"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8kenn"]
+size = Vector2(536, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feea6"]
+size = Vector2(536, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6mro0"]
+size = Vector2(20, 284)
+
+[node name="MultiplayerTest" type="Node2D" unique_id=543451976]
+script = ExtResource("1_7p22y")
+
+[node name="Level_Manager" type="Node" parent="." unique_id=1423209566 node_paths=PackedStringArray("spawners")]
+script = ExtResource("2_d3shp")
+spawners = [NodePath("EnemySpawnPoint")]
+events = Array[ExtResource("3_4nggm")]([SubResource("Resource_sgl6f"), SubResource("Resource_07fg4"), SubResource("Resource_gpi4r"), SubResource("Resource_7dhy5")])
+level_time = 5.0
+power_up_charge = ExtResource("8_krvqg")
+boss_spawn_event = SubResource("Resource_knj3b")
+metadata/_custom_type_script = "uid://b2nxf0ct0x4gn"
+
+[node name="Label" type="Label" parent="Level_Manager" unique_id=257772922]
+z_index = 4
+offset_left = -285.0
+offset_top = -159.0
+offset_right = -155.0
+offset_bottom = -136.0
+theme_override_fonts/font = ExtResource("13_gmjy7")
+theme_override_font_sizes/font_size = 16
+text = "Time left: "
+
+[node name="EnemySpawnPoint" type="Node2D" parent="Level_Manager" unique_id=1899267310]
+position = Vector2(114, -142)
+script = ExtResource("14_kmx1l")
+metadata/_custom_type_script = "uid://cpbp4ohcaqwle"
+
+[node name="LevelTimer" type="Timer" parent="Level_Manager" unique_id=1155754645]
+
+[node name="Enemies" type="Node2D" parent="Level_Manager" unique_id=1082741761]
+
+[node name="Spawner" type="MultiplayerSpawner" parent="Level_Manager" unique_id=1416540720 node_paths=PackedStringArray("player_user_interface")]
+spawn_path = NodePath("../..")
+script = ExtResource("15_2vnvy")
+player_user_interface = NodePath("../../PlayerUserInterface")
+
+[node name="PauseMenu" parent="Level_Manager" unique_id=1058867629 instance=ExtResource("16_xsj6t")]
+visible = false
+
+[node name="ResultMenu" parent="Level_Manager" unique_id=340385810 instance=ExtResource("17_n2hdo")]
+visible = false
+
+[node name="StarBackground" parent="." unique_id=1934287316 instance=ExtResource("18_eu1vf")]
+position = Vector2(-292, -153)
+scale = Vector2(0.495, 0.495)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1383374677]
+unique_name_in_owner = true
+zoom = Vector2(2, 2)
+limit_left = -191
+limit_top = -162
+limit_right = 188
+limit_bottom = 163
+
+[node name="PlayerUserInterface" parent="." unique_id=415349145 instance=ExtResource("19_bu264")]
+
+[node name="Borders2" type="Node2D" parent="." unique_id=1235097282]
+
+[node name="top_bottom" type="StaticBody2D" parent="Borders2" unique_id=708678912]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders2/top_bottom" unique_id=1869308401]
+position = Vector2(-1, -152)
+shape = SubResource("RectangleShape2D_8kenn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders2/top_bottom" unique_id=1223086285]
+position = Vector2(-1, 119)
+shape = SubResource("RectangleShape2D_feea6")
+
+[node name="left_right" type="StaticBody2D" parent="Borders2" unique_id=56633015]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders2/left_right" unique_id=1539260806]
+position = Vector2(-279, 0)
+shape = SubResource("RectangleShape2D_6mro0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders2/left_right" unique_id=1918877062]
+position = Vector2(277, 0)
+shape = SubResource("RectangleShape2D_6mro0")
+
+[node name="ColorRect4" type="ColorRect" parent="Borders2" unique_id=620996353]
+z_index = 1
+offset_left = -268.80737
+offset_top = -162.00098
+offset_right = 55.131287
+offset_bottom = -141.80836
+rotation = 1.5708452
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="Borders2" unique_id=1943067209]
+z_index = 1
+offset_left = 287.0
+offset_top = -162.00098
+offset_right = 610.93866
+offset_bottom = -141.80836
+rotation = 1.5708452
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Borders2" unique_id=268982998]
+z_index = 1
+offset_left = -289.0
+offset_top = -162.0
+offset_right = 286.0
+offset_bottom = -142.0
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="Borders2" unique_id=40566199]
+z_index = 1
+offset_left = -289.0
+offset_top = 109.0
+offset_right = 286.0
+offset_bottom = 162.0
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="." unique_id=1372614107]
+z_index = 4
+offset_left = -47.0
+offset_top = -158.0
+offset_right = 57.0
+offset_bottom = -141.0
+theme_override_fonts/font = ExtResource("13_gmjy7")
+theme_override_font_sizes/font_size = 16
+text = "Survive!"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=2073023150]
+script = ExtResource("20_omj31")
+track = ExtResource("21_hhk3y")
+metadata/_custom_type_script = "uid://84ox43jyptjb"
+
+[node name="PlayArea" type="ColorRect" parent="." unique_id=1270960523 groups=["PlayArea"]]
+visible = false
+offset_left = -269.0
+offset_top = -142.0
+offset_right = 267.0
+offset_bottom = 109.0

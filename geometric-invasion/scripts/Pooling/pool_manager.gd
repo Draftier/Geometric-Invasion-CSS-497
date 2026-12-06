@@ -26,6 +26,8 @@ func _ready() -> void:
 # These functions are here to obtain and receive poolables
 func return_to_pool(Pool : Pools, poolable : Poolable) -> void:
 	var pool : ObjectPool = pool_dictionary.get(Pool)
+	if Pool == Pools.PLAYER_BULLET:
+		print("Pool size: ", pool.poolables.size())
 	pool.call_deferred("add_to_pool", poolable)
 	
 func receive_from_pool(Pool : Pools) -> Poolable:

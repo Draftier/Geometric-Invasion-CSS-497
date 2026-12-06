@@ -22,6 +22,7 @@ var num_enemies
 @export var ability_pickup_drop_chance : float = 0.1
 
 signal victory
+signal event_executing
 
 
 # Utilized to index the event array
@@ -69,6 +70,7 @@ func _process(_delta: float) -> void:
 		## Loop through events
 		if events[event_index].time_to_occur <= current_time:
 			print("Current_time: ", current_time)
+			
 			if multiplayer.is_server():
 				execute_event.rpc(event_index)
 			#execute_event(events[event_index])
@@ -97,8 +99,16 @@ func _on_level_timer_timeout() -> void:
 
 # Function to execute an event
 @rpc("authority", "call_local", "reliable")
-func execute_event(event_index : int) -> void:
+func execute_event(event_index : int) -> bool:
+	event_executing.emit()
+	if event_index >= events.size():
+		return false
+	
 	var event = events[event_index]
+	
+	if event == null:
+		return false
+	
 	for spawn_data in event.spawns:
 		print(
 			"Peer: ", multiplayer.get_unique_id(),
@@ -108,9 +118,9 @@ func execute_event(event_index : int) -> void:
 	for i in spawners:
 		if i.id == event.spawner:
 			i.execute_spawn_event(event)
-	print(event.time_to_occur)
-	#event_index += 1
-	pass
+
+	return true
+
 	
 # To use custom sort to sort events I create a custom callable
 func sort_events_ascending(a : Spawn_Event, b : Spawn_Event) -> bool:

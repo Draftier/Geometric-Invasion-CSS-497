@@ -4,7 +4,6 @@ class_name EnemyBullet
 @onready var bullet_hurtbox = %Hurtbox
 
 
-
 func _ready() -> void:
 	super._ready()
 	#self.set_physics_process(false)

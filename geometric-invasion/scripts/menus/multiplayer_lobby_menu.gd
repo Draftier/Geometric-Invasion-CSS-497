@@ -42,10 +42,15 @@ func _ready() -> void:
 		wifi_ip_label.text += NetworkManager.get_host_wifi_ip()
 		ethernet_ip_label.text += NetworkManager.get_host_ethernet_ip()
 	else:
-		NetworkManager.display_id = num_players
+		#NetworkManager.display_id = num_players
+		#print("Player: ", str(multiplayer.get_unique_id(), " says there's this many players: ", str(num_players)))
+		pass
 
 # Logic for what happens when start game button is presed
 func _on_start_game_button_pressed() -> void:
+	if multiplayer.is_server():
+		print("Server says there's this many players: ", str(num_players))
+	
 	# Checks if player pressing start game is host
 	# Checks if number of players is greater than two
 	# If not host or players is less than two, don't start game and display warning
@@ -84,6 +89,8 @@ func _on_peer_connected(id : int) -> void:
 		send_ip_address.rpc()
 		
 	_update_player_count()
+	if multiplayer.is_server():
+		_set_player_id.rpc_id(id, num_players)
 
 func _on_peer_disconnected(id : int) -> void:
 	_update_player_count()
@@ -115,6 +122,10 @@ func _on_back_button_pressed() -> void:
 func _update_player_count() -> void:
 	num_players = multiplayer.get_peers().size() + 1
 	player_count_label.text = "Player count : " + str(num_players) + " / 3"
+
+@rpc("authority", "call_local", "reliable")
+func _set_player_id(id : int) -> void:
+	NetworkManager.display_id = id
 
 func _on_broadcast_timer_timeout() -> void:
 	if multiplayer.multiplayer_peer != null && multiplayer.is_server():

@@ -53,8 +53,8 @@ metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
 
 [sub_resource type="Resource" id="Resource_5newe"]
 script = ExtResource("10_k8ld0")
-direction = 1
-distance = 0.1
+direction = 2
+distance = 1.5
 metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
 
 [sub_resource type="Resource" id="Resource_6vd05"]
@@ -85,7 +85,7 @@ point_count = 2
 
 [sub_resource type="Resource" id="Resource_37s47"]
 script = ExtResource("10_k8ld0")
-distance = 1.1
+distance = 1.5
 speed_curve = SubResource("Curve_ssvqc")
 metadata/_custom_type_script = "uid://c8u5b5y0i25wp"
 
@@ -470,7 +470,7 @@ metadata/_custom_type_script = "uid://baq3m8rspbgqo"
 [sub_resource type="Resource" id="Resource_458eo"]
 script = ExtResource("7_x2fux")
 change_in_angle = 3.798
-num_spawn_points = 25
+num_spawn_points = 15
 angular_spread = 2.5
 bullet_speed = 150.0
 max_times_to_fire = 40

@@ -196,7 +196,7 @@ metadata/_custom_type_script = "uid://thlx0gtur2d4"
 
 [sub_resource type="Resource" id="Resource_r0w8p"]
 script = ExtResource("11_2hpwu")
-health = 20.0
+health = 15.0
 speed = 300.0
 metadata/_custom_type_script = "uid://bi7tvg5jn0udf"
 
@@ -248,7 +248,7 @@ metadata/_custom_type_script = "uid://thlx0gtur2d4"
 
 [sub_resource type="Resource" id="Resource_tbcna"]
 script = ExtResource("11_2hpwu")
-health = 500.0
+health = 700.0
 speed = 150.0
 metadata/_custom_type_script = "uid://bi7tvg5jn0udf"
 

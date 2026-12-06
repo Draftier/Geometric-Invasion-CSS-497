@@ -100,6 +100,7 @@ func _on_quit_to_menu_pressed() -> void:
 	if NetworkManager.is_solo == false:
 		NetworkManager.close_multiplayer_connection()
 		NetworkManager.is_solo = true
+	print("Pool size: ", PoolManager.pool_dictionary.get(PoolManager.Pools.PLAYER_BULLET).poolables.size())
 	get_tree().call_deferred("change_scene_to_file", "res://scenes/UI/main_menu.tscn")
 
 func _on_quit_to_desktop_pressed() -> void:

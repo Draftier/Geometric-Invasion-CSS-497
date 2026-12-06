@@ -33,7 +33,10 @@ func add_to_pool(poolable : Node) -> void:
 	
 	poolable.reset()
 	poolable.is_active = false
-	poolables.append(poolable)
+	#poolables.append(poolable)
+
+#func return_to_pool() -> void:
+	#
 
 # Function to initialize the pool with max num of objects
 func initialize_pool() -> void:
@@ -52,7 +55,10 @@ func initialize_pool() -> void:
 			add_child(poolable)
 			# Connect bullet exit signal to pool so that when bullet exits screen bullet is repooled
 			poolable.connect("exited_screen", _on_bullet_exit_screen)
-			add_to_pool(poolable)
+			#add_to_pool(poolable)
+			poolable.reset()
+			poolable.is_active = false
+			poolables.append(poolable)
 
 # Function to pull bullets from the pool
 func pull_from_pool() -> Node:
@@ -71,7 +77,10 @@ func pull_from_pool() -> Node:
 		poolable = poolable_scene.instantiate()
 		add_child(poolable)
 		poolable.connect("exited_screen", _on_bullet_exit_screen)
-		add_to_pool(poolable)
+		#add_to_pool(poolable)
+		poolable.reset()
+		poolable.is_active = false
+		poolables.append(poolable)
 	
 	# Unpause calculation from bullet being pulled from pool
 	poolable.activate()
