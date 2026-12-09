@@ -73,7 +73,6 @@ func _process(_delta: float) -> void:
 			
 			if multiplayer.is_server():
 				execute_event.rpc(event_index)
-			#execute_event(events[event_index])
 			event_index += 1
 		
 		
@@ -109,12 +108,6 @@ func execute_event(event_index : int) -> bool:
 	if event == null:
 		return false
 	
-	for spawn_data in event.spawns:
-		print(
-			"Peer: ", multiplayer.get_unique_id(),
-			" | Event: ", event_index,
-			" | Attack count: ", spawn_data.enemy_attack_pattern.size()
-		)
 	for i in spawners:
 		if i.id == event.spawner:
 			i.execute_spawn_event(event)

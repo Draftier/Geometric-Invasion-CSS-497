@@ -141,18 +141,20 @@ func take_damage(damage : int, shooter_id : int) -> void:
 	if health - damage < 0:
 		health = 0
 	else:
-		#AudioManager.play_spatial_sound(preload("res://assets/audio/sfx/enemy/Hit17.ogg"), self.position)
 		health -= damage
 	
 	## If health zero then free
 	if health == 0 and is_dead == false:
 		is_dead = true
 		
-		#AudioManager.play_spatial_sound(preload("res://assets/audio/sfx/enemy/Boom4.ogg"), position)
+		self.hitbox.set_deferred("monitorable", false)
+		self.hitbox.set_deferred("monitoring", false)
 		
-		#sprite_2d.hide()
-		#animated_sprite_2d.play("explosion")
+		self.hitbox.set_deferred("monitorable", false)
+		self.hitbox.set_deferred("monitoring", false)
+		
 		explode_enemy.rpc()
+		
 		await animated_sprite_2d.animation_finished
 		
 		death.emit(id, shooter_id)

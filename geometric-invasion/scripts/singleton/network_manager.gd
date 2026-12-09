@@ -72,7 +72,7 @@ func _ready():
 	multiplayer.connected_to_server.connect(_on_connection_to_server)
 	multiplayer.connection_failed.connect(_on_connection_to_server_failed)
 	multiplayer.server_disconnected.connect(_on_connection_to_server_lost)
-	
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	
 	# Setup authentication
 	multiplayer.auth_callback = _on_receive_auth_data
@@ -108,8 +108,6 @@ func get_host_ethernet_ip() -> String:
 
 # Function to start server
 func start_server() -> bool:
-	print("This is a host")
-	
 	# Clean up any zombie servers in case
 	stop_server()
 	
@@ -153,6 +151,11 @@ func start_client(ip_addres : String) -> bool:
 
 # Function to stop server
 func stop_server() -> void:
+	Global.player_abilities.clear()
+	Global.player_shooting_styles.clear()
+	
+	#print("Player abilities: ", Global.player_abilities)
+	
 	# If server exists close connections 
 	if peer != null:
 		peer.close()
@@ -163,10 +166,11 @@ func stop_server() -> void:
 	peer = null
 	is_solo = true
 	game_started = false
-
+	
 # Function that is called when server is successfully joined
 func _on_connection_to_server() -> void:
 		is_solo = false
+		send_ability_and_shooting_style(multiplayer.get_unique_id())
 		server_joined.emit()
 
 # Function called when connection to server has failed
@@ -264,6 +268,23 @@ func stop_broadcast() -> void:
 
 func stop_listen() -> void:
 	listen_peer.close()
+
+func send_ability_and_shooting_style(id : int) -> void:
+	send_player_info.rpc_id(1, multiplayer.get_unique_id(), Global.ability.resource_path, Global.player.resource_path)
+
+func _on_peer_disconnected(id : int) -> void:
+	if multiplayer.is_server():
+		Global.player_abilities.erase(id)
+		Global.player_shooting_styles.erase(id)
+		print(Global.player_abilities)
+
+@rpc("any_peer", "call_local", "reliable")
+func send_player_info(id: int, ability_scene_path : String, shooting_style_scene_path : String):
+	if multiplayer.is_server():
+		Global.player_abilities[id] = load(ability_scene_path)
+		Global.player_shooting_styles[id] = load(shooting_style_scene_path)
+		print("Received player ", id, " style=", shooting_style_scene_path," ability=", ability_scene_path)
+	#print(Global.player_abilities)
 	
 # To send player names to the server
 ## When the player successfully connects to the server

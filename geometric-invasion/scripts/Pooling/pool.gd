@@ -20,23 +20,9 @@ func _ready() -> void:
 
 # Function to add bullets to the object pool
 func add_to_pool(poolable : Node) -> void:
-	#bullet.reset()
-	#get_instance_id()
-	## We reparent the bullet to make sure it appears correctly in scene tree
-	## Without this the bullet is visually invisible
-	#poolable.id = current_id + 1
-	#current_id = poolable.id
-		
-	#bullets.append(bullet)
-	#if poolable is enemy_homing_bullet:
-		#poolable.name = "Homing_bullet" + str(poolable.id)
-	
 	poolable.reset()
 	poolable.is_active = false
 	#poolables.append(poolable)
-
-#func return_to_pool() -> void:
-	#
 
 # Function to initialize the pool with max num of objects
 func initialize_pool() -> void:

@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_m2d56")
+speed = 130

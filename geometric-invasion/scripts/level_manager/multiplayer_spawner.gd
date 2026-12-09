@@ -11,14 +11,16 @@ signal all_players_spawned
 
 func _ready() -> void:
 	get_node(spawn_path).child_entered_tree.connect(on_player_entered_tree)
-	add_spawnable_scene(Global.player.resource_path)
+	
+	spawn_function = create_player
+	
 	if NetworkManager.is_solo == false:
 		NetworkManager.server_level_entered.connect(_on_server_level_entered)
 		multiplayer.peer_disconnected.connect(remove_player)
 		
 		print("Connected: ", NetworkManager.server_level_entered.is_connected(_on_server_level_entered))
 	else:
-		spawn_player(1)
+		spawn_player.call_deferred(1)
 		player_user_interface.init_entry(multiplayer.get_unique_id(), 3, true, NetworkManager.display_id, 0)
 	
 func _on_server_level_entered():
@@ -37,27 +39,31 @@ func _on_server_level_entered():
 
 	all_players_spawned.emit()
 
+func create_player(player_data : Dictionary) -> Node:
+	var player = load(player_data["player_style_scene_path"]).instantiate()
+	player.id = player_data["player_id"]
+	player.name = str(player_data["player_id"])
+	player.ability_scene = load(player_data["ability_scene_path"])
+	players[player.id] = player
+	return player
+
 func spawn_player(id : int) -> void:
 	
-	network_player = Global.player
-
 	if !multiplayer.is_server(): return
 	
-	var player : Node = network_player.instantiate()
-	player.ability_scene = Global.ability
-	player.name = str(id)
-	players[id] = player
-	#player.display_id = NetworkManager.display_id
-	#if multiplayer.is_server():
-		#player.display_id = 1
-	#else:
-		#player.display_id = players.size()
+	if NetworkManager.is_solo == false:
+		spawn({
+			"player_id" :id,
+			"player_style_scene_path": Global.player_shooting_styles.get(id).resource_path,
+			"ability_scene_path": Global.player_abilities.get(id).resource_path,
+		})
+	else:
+		spawn({
+			"player_id" :id,
+			"player_style_scene_path": Global.player.resource_path,
+			"ability_scene_path": Global.ability.resource_path,
+		})
 	
-	get_node(spawn_path).call_deferred("add_child", player)
-
-	
-		
-	print("spawned player with id of: " + player.name)
 
 func on_player_hit_reported(id : int, damage : float) -> void:
 	request_take_damage(id, damage)

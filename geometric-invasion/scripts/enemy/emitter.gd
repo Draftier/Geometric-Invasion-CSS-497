@@ -57,7 +57,6 @@ func spawn_bullets(origin_pos : Vector2, base_angle : float, angular_spread : fl
 	pass
 
 func _on_timer_timeout() -> void:
-	#print("Time fired: ", str(Time.get_ticks_msec()))
 	if !multiplayer.is_server() || (!multiplayer.is_server() && NetworkManager.is_solo == false):
 		return
 		
@@ -77,5 +76,3 @@ func _on_timer_timeout() -> void:
 			theta += attack_event.change_in_angle
 	
 	num_times_fired += 1
-	#print("Emitter position: ", self.global_position)
-	pass

@@ -41,6 +41,8 @@ func _ready() -> void:
 		NetworkManager.display_id = 1
 		wifi_ip_label.text += NetworkManager.get_host_wifi_ip()
 		ethernet_ip_label.text += NetworkManager.get_host_ethernet_ip()
+		Global.player_abilities[1] = Global.ability
+		Global.player_shooting_styles[1] = Global.player
 	else:
 		#NetworkManager.display_id = num_players
 		#print("Player: ", str(multiplayer.get_unique_id(), " says there's this many players: ", str(num_players)))
@@ -87,6 +89,8 @@ func _on_start_game_button_pressed() -> void:
 func _on_peer_connected(id : int) -> void:	
 	if multiplayer.is_server():
 		send_ip_address.rpc()
+		
+		
 		
 	_update_player_count()
 	if multiplayer.is_server():
@@ -142,6 +146,8 @@ func send_ip_address() -> void:
 	NetworkManager.ethernet_ip_address = NetworkManager.get_host_ethernet_ip()
 	wifi_ip_label.text += NetworkManager.wifi_ip_address
 	ethernet_ip_label.text += NetworkManager.ethernet_ip_address
+
+
 
 
 # How does the server obtain player name info
